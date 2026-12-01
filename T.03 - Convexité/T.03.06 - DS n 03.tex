@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}  % Déclare la classe du document.
+
+\newcommand{\chaptermark}[2]{\og #2 \fg{} (#1)} % ligne uniquement pour éviter une erreur en cas d'article
+\include{../term-preambule}
+
+\usepackage{epic}   % extension et simplification de  l'environnement picture
+\usepackage{graphicx}    % permet d'inclure des graphique externe dans un document
+\usepackage{arydshln}   %permet d'avoir des lignes en pointillés
+\usepackage{tikz}
+
+\newcommand{\lignes}[1]{
+	\setlength{\unitlength}{1mm}
+	\vskip 0,4cm\noindent
+	\multido{\i=0+1}{#1}{%
+		\noindent
+		\begin{picture}(150,5)
+			\linethickness{0,005mm}
+			\put(-5,0){\dashline{1}(175,5)(5,5)}
+		\end{picture}\vskip 0,001cm
+	}
+	\vskip 0cm
+}
+
+\rhead{DS n$^{\circ}$03 $-$ Convexité $-$ 20/11/2026}
+
+\newcommand{\va}[1]{\lvert \ #1 \ \rvert}
+\newcommand{\vaf}[1]{\left\lvert \ #1\  \right\rvert}
+
+\begin{document}
+	\graphicspath{{images/}}
+
+	\begin{center}
+		\fbox{
+			\begin{minipage}[]{15cm}
+				\begin{center}
+					\LARGE{\rule{0.5cm}{0pt}\rule[-0.25cm]{0pt}{0.9cm}
+						DS n$^{\circ}$03\\Convexité
+					}
+				\end{center}
+			\end{minipage}
+		}
+
+	\end{center}
+	\begin{center}\textbf{55 min - Calculatrice autorisée - Barème indicatif}\\
+		\textbf{Les élèves avec un tier-temps ne traitent pas les questions avec  le symbole \ding{46}}
+	\end{center}
+
+	\begin{center}
+		On veillera à ENCADRER ses résultats et soigner sa copie.\\
+		Les résultats doivent être justifiés par des calculs (au moins 1 étape intermédiaire).
+	\end{center}
+
+	\exerciceDS{ $-$ (3 points)}
+	Soit $f$ la fonction dérivable sur $[-6 ; 6]$ dont la courbe représentative $C_{f}$ est donnée ci-dessous.
+	\begin{center}
+		\begin{tikzpicture}[x=0.8cm,y=0.8cm,>=stealth]
+			% quadrillage
+			\draw[gray!60,dashed,line width=0.4pt,step=1] (-6.5,-1.5) grid (6.5,5.2);
+			% axes
+			\draw[->,thick] (-6.5,0)--(6.5,0);
+			\draw[->,thick] (0,-1.5)--(0,5.2);
+			\foreach \i in {-6,...,-1,1,2,...,6}
+				\draw (\i,0.07)--(\i,-0.07) node[below,font=\scriptsize]{$\i$};
+			\foreach \j in {-1,1,2,...,5}
+				\draw (0.07,\j)--(-0.07,\j) node[left,font=\scriptsize]{$\j$};
+			\node[below left,font=\scriptsize] at (0,0) {$0$};
+			% courbe
+			\draw[blue,line width=1.6pt,domain=-6:6,samples=200,smooth]
+				plot (\x,{(18-9*(\x))/((\x)*(\x)+5)});
+			\fill[blue!60] (-6,72/41) circle (2.5pt);
+			\fill[blue!60] (6,-36/41) circle (2.5pt);
+			\node[blue,font=\large] at (-4.5,3) {$C_f$};
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{enumMet}
+		\item Étudier la convexité de $f$ sur $[-6 ; 6]$.
+		\item Déterminer les éventuels points d'inflexion de $C_{f}$.
+	\end{enumMet}
+
+	\exerciceDS{ $-$ (5 points)}
+	Soit $f$ la fonction définie sur $\mathbb{R}$ par:
+
+	$$
+	f(x)=3x^{4}-2 x^{3}-4 x^{2}
+	$$
+
+	\begin{enumMet}
+		\item Calculer $f^{\prime \prime}(x)$ et étudier son signe.
+		\item Étudier la convexité de $f$ sur $\mathbb{R}$.
+		\item Donner les coordonnées du ou des points d'inflexion.
+	\end{enumMet}
+
+	\exerciceDS{ $-$ (5 points)}
+	Soit $f$ la fonction définie par :
+
+	$$
+	f(x)=\frac{5}{2x+6}
+	$$
+
+	\begin{enumMet}
+		\item Déterminer la valeur interdite de la fonction $f$.
+		\item Étudier les variations de $f'$.
+		\item En déduire la convexité de $f$.
+	\end{enumMet}
+
+	\newpage
+	\exerciceDS{ \ding{46} $-$ (4 points)}
+	Soient les fonctions $f$ et $g$ définies sur $\mathbb{R}$ par:
+
+	$$
+	\begin{gathered}
+		f(x)=3 x^{2}-5 x-3 \\
+		\text { et } g(x)=-2x^{2}+2x+4
+	\end{gathered}
+	$$
+
+	\begin{enumMet}
+		\item \ding{46} On a obtenu à la calculatrice les courbes représentatives de $f$ et $g$ ci-contre. Après les avoir repérées, conjecturer si $f$, puis $g$, est convexe ou concave sur $\mathbb{R}$.
+		\begin{center}
+			\includegraphics[scale=0.85]{Img-DS-01}
+		\end{center}
+
+		\item \begin{enumMet}
+			\item \ding{46} Calculer $f^{\prime}(x)$, puis $f^{\prime \prime}(x)$.
+			\item \ding{46} Calculer $g^{\prime}(x)$, puis $g^{\prime \prime}(x)$.
+		\end{enumMet}
+		\item \ding{46} Démontrer les conjectures émises.
+	\end{enumMet}
+
+	\exerciceDS{ $-$ (3 points)}
+	On considère une fonction $f$ définie sur $\mathbb{R}$.\\
+	Dans chacun des cas suivants, déterminer si la fonction $f$ est convexe ou concave sur $\mathbb{R}$.
+
+	\begin{multicols}{2}
+		\begin{enumMet}
+			\item $f(x)=-2x^{4}-3 x^2+5x$
+			\item $f(x)=2 \mathrm{e}^{-3 x}+4x^2$
+		\end{enumMet}
+	\end{multicols}
+
+\end{document}

@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}  % Déclare la classe du document.
+
+\newcommand{\chaptermark}[2]{\og #2 \fg{} (#1)} % ligne uniquement pour éviter une erreur en cas d'article
+\include{../term-preambule}
+
+\usepackage{epic}   % extension et simplification de  l'environnement picture
+\usepackage{graphicx}    % permet d'inclure des graphique externe dans un document
+\usepackage{arydshln}   %permet d'avoir des lignes en pointillés
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+
+\newcommand{\lignes}[1]{
+	\setlength{\unitlength}{1mm}
+	\vskip 0,4cm\noindent
+	\multido{\i=0+1}{#1}{%
+		\noindent
+		\begin{picture}(150,5)
+			\linethickness{0,005mm}
+			\put(-5,0){\dashline{1}(175,5)(5,5)}
+		\end{picture}\vskip 0,001cm
+	}
+	\vskip 0cm
+}
+
+\rhead{\textcolor{red}{Correction $-$ DS n$^{\circ}$03 $-$ Convexité $-$ 20/11/2026}}
+
+\newcommand{\va}[1]{\lvert \ #1 \ \rvert}
+\newcommand{\vaf}[1]{\left\lvert \ #1\  \right\rvert}
+
+% ---- Barème ----
+\definecolor{bareme}{RGB}{0,110,60}
+\newcommand{\pts}[1]{\hfill\textcolor{bareme}{\textbf{[#1]}}}
+\renewcommand{\bareme}[1]{\par\smallskip\noindent{\small\textcolor{bareme}{\textbf{Barème :} #1}}\par}
+
+\begin{document}
+	\graphicspath{{images/}}
+
+	\begin{center}
+		\fbox{
+			\begin{minipage}[]{15cm}
+				\begin{center}
+					\LARGE{\rule{0.5cm}{0pt}\rule[-0.25cm]{0pt}{0.9cm}
+						\textcolor{red}{Correction $-$ DS n$^{\circ}$03\\Convexité}
+					}
+				\end{center}
+			\end{minipage}
+		}
+	\end{center}
+
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|l|c|c|c|c|c||c|}
+			\hline
+			Exercice & 1 & 2 & 3 & 4 \ding{46} & 5 & Total \\ \hline
+			Points & 3 & 5 & 5 & 4 & 3 & \textbf{20} \\ \hline
+		\end{tabular}
+
+		\smallskip
+		{\small Tiers-temps : l'exercice 4 n'est pas traité, note sur 16 à ramener sur 20 (coefficient $1{,}25$).}
+	\end{center}
+
+	\exerciceDS{ $-$ (3 points)}
+	Soit $f$ la fonction dérivable sur $[-6 ; 6]$ dont la courbe représentative $C_{f}$ est donnée ci-dessous.
+	\begin{center}
+		\begin{tikzpicture}[x=0.8cm,y=0.8cm,>=stealth]
+			\draw[gray!60,dashed,line width=0.4pt,step=1] (-6.5,-1.5) grid (6.5,5.2);
+			\draw[->,thick] (-6.5,0)--(6.5,0);
+			\draw[->,thick] (0,-1.5)--(0,5.2);
+			\foreach \i in {-6,...,-1,1,2,...,6}
+				\draw (\i,0.07)--(\i,-0.07) node[below,font=\scriptsize]{$\i$};
+			\foreach \j in {-1,1,2,...,5}
+				\draw (0.07,\j)--(-0.07,\j) node[left,font=\scriptsize]{$\j$};
+			\node[below left,font=\scriptsize] at (0,0) {$0$};
+			\draw[blue,line width=1.6pt,domain=-6:6,samples=200,smooth]
+				plot (\x,{(18-9*(\x))/((\x)*(\x)+5)});
+			\fill[blue!60] (-6,72/41) circle (2.5pt);
+			\fill[blue!60] (6,-36/41) circle (2.5pt);
+			\node[blue,font=\large] at (-4.5,3) {$C_f$};
+			% --- éléments de correction : tangentes aux points d'inflexion
+			\draw[red,dashed,thick,domain=-4.3:-0.4] plot (\x,{3.744+0.807*((\x)+2.321)});
+			\draw[red,dashed,thick,domain=-0.45:1.5] plot (\x,{2.450-2.208*((\x)-0.555)});
+			\fill[red] (-2.321,3.744) circle (3pt) node[above left=2pt,font=\small]{$A$};
+			\fill[red] (0.555,2.450) circle (3pt) node[right=3pt,font=\small]{$B$};
+			% zones de convexité
+			\draw[decorate,decoration={brace,mirror,amplitude=4pt},thick,bareme] (-6,-1.25)--(-2.32,-1.25) node[midway,below=4pt,font=\scriptsize]{convexe};
+			\draw[decorate,decoration={brace,mirror,amplitude=4pt},thick,bareme] (-2.32,-1.25)--(0.55,-1.25) node[midway,below=4pt,font=\scriptsize]{concave};
+			\draw[decorate,decoration={brace,mirror,amplitude=4pt},thick,bareme] (0.55,-1.25)--(6,-1.25) node[midway,below=4pt,font=\scriptsize]{convexe};
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{enumMet}
+		\item Étudier la convexité de $f$ sur $[-6 ; 6]$. \pts{2}
+		\begin{corrBox}
+			Par lecture graphique (position de la courbe par rapport à ses tangentes) :
+			\begin{itemize}
+				\item sur $[-6 \,;\, -2{,}3]$, $C_f$ est au-dessus de ses tangentes : $f$ est \textbf{convexe} ;
+				\item sur $[-2{,}3 \,;\, 0{,}6]$, $C_f$ est en dessous de ses tangentes : $f$ est \textbf{concave} ;
+				\item sur $[0{,}6 \,;\, 6]$, $C_f$ est au-dessus de ses tangentes : $f$ est \textbf{convexe}.
+			\end{itemize}
+			\bareme{0,5 par intervalle correct (×3) ; 0,5 pour la justification (tangentes / pentes qui augmentent ou diminuent). Tolérance de lecture : $\pm 0{,}3$ sur les bornes.}
+		\end{corrBox}
+		\item Déterminer les éventuels points d'inflexion de $C_{f}$. \pts{1}
+		\begin{corrBox}
+			La convexité change deux fois : $C_f$ admet \textbf{deux points d'inflexion}, où la courbe traverse sa tangente :
+			$$A(-2{,}3\ ;\ 3{,}7) \quad\text{et}\quad B(0{,}6\ ;\ 2{,}4) \quad \text{(valeurs approchées)}.$$
+			\bareme{0,5 par point (tolérance $\pm 0{,}3$ sur chaque coordonnée). Accepter les réponses cohérentes avec la question 1.}
+		\end{corrBox}
+	\end{enumMet}
+
+	\exerciceDS{ $-$ (5 points)}
+	Soit $f$ la fonction définie sur $\mathbb{R}$ par:
+
+	$$
+	f(x)=3x^{4}-2 x^{3}-4 x^{2}
+	$$
+
+	\begin{enumMet}
+		\item Calculer $f^{\prime \prime}(x)$ et étudier son signe. \pts{2,5}
+		\begin{corrBox}
+			$f'(x)=12x^3-6x^2-8x$
+
+			$f''(x)=36x^2-12x-8=4(9x^2-3x-2)$
+
+			$\Delta=(-3)^2-4\times 9\times (-2)=9+72=81>0$
+
+			$x_1=\dfrac{3-9}{18}=-\dfrac{1}{3}$ et $x_2=\dfrac{3+9}{18}=\dfrac{2}{3}$
+
+			Le coefficient de $x^2$ est positif, donc $f''$ est positive à l'extérieur des racines :
+
+			\begin{tikzpicture}
+				\tkzTabInit{$x$ / 1 , $f''(x)$ / 1}{$-\infty$, $-\dfrac{1}{3}$,$\dfrac{2}{3}$, $+\infty$}
+				\tkzTabLine{, +, z, -, z,+,}
+			\end{tikzpicture}
+			\bareme{$f'(x)$ : 0,5 ; $f''(x)$ : 0,5 ; $\Delta$ et racines : 1 ; tableau de signe : 0,5.}
+		\end{corrBox}
+		\item Étudier la convexité de $f$ sur $\mathbb{R}$. \pts{1}
+		\begin{corrBox}
+			$f$ est convexe là où $f''\geqslant 0$ et concave là où $f''\leqslant 0$ :
+
+			\begin{tikzpicture}
+				\tkzTabInit{$x$ / 1 , $f$ / 1}{$-\infty$, $-\dfrac{1}{3}$,$\dfrac{2}{3}$, $+\infty$}
+				\tkzTabLine{, \text{convexe}, z, \text{concave}, z,\text{convexe},}
+			\end{tikzpicture}
+
+			$f$ est convexe sur $\left]-\infty\,;-\dfrac{1}{3}\right]$ et sur $\left[\dfrac{2}{3}\,;+\infty\right[$, concave sur $\left[-\dfrac{1}{3}\,;\dfrac{2}{3}\right]$.
+			\bareme{lien signe de $f''$ / convexité : 0,5 ; intervalles corrects : 0,5.}
+		\end{corrBox}
+		\item Donner les coordonnées du ou des points d'inflexion. \pts{1,5}
+		\begin{corrBox}
+			$f''$ s'annule en changeant de signe en $-\dfrac{1}{3}$ et en $\dfrac{2}{3}$.
+
+			$f\left(-\dfrac{1}{3}\right)=\dfrac{3}{81}+\dfrac{2}{27}-\dfrac{4}{9}=\dfrac{1+2-12}{27}= -\dfrac{1}{3}$ et $f\left(\dfrac{2}{3}\right)=\dfrac{48}{81}-\dfrac{16}{27}-\dfrac{16}{9}=\dfrac{48-48-144}{81}= -\dfrac{16}{9}$.
+
+			Les 2 points d'inflexion ont pour coordonnées $\left(-\dfrac{1}{3}\ ;\ -\dfrac{1}{3}\right)$ et $\left(\dfrac{2}{3}\ ;\ -\dfrac{16}{9}\right)$.
+			\bareme{justification (changement de signe de $f''$) : 0,5 ; chaque ordonnée calculée : 0,5 (×2).}
+		\end{corrBox}
+	\end{enumMet}
+
+	\exerciceDS{ $-$ (5 points)}
+	Soit $f$ la fonction définie par :
+
+	$$
+	f(x)=\frac{5}{2x+6}
+	$$
+
+	\begin{enumMet}
+		\item Déterminer la valeur interdite de la fonction $f$. \pts{1}
+		\begin{corrBox}
+			On résout l'équation $2x+6=0$ :
+			$2x+6=0 \iff 2x=-6 \iff x=-3$.
+
+			La valeur interdite est $-3$ : $f$ est définie sur $]-\infty\,;-3[\,\cup\,]-3\,;+\infty[$.
+			\bareme{équation posée : 0,5 ; résultat : 0,5.}
+		\end{corrBox}
+		\item Étudier les variations de $f'$. \pts{3}
+		\begin{corrBox}
+			$f=5\times\dfrac{1}{u}$ avec $u(x)=2x+6$, $u'(x)=2$, donc $f'(x)=5\times\dfrac{-2}{(2x+6)^2}=\dfrac{-10}{(2x+6)^2}$.
+
+			$f'=-10\times\dfrac{1}{v}$ avec $v(x)=(2x+6)^2$, $v'(x)=2\times 2\times(2x+6)=4(2x+6)$, donc
+			$$f''(x)=-10\times\dfrac{-4(2x+6)}{(2x+6)^4}=\dfrac{40}{(2x+6)^3}.$$
+
+			$40>0$ donc $f''(x)$ est du signe de $(2x+6)^3$, c'est-à-dire du signe de $2x+6$.
+
+			\begin{tikzpicture}
+				\tkzTabInit{$x$ / 1 , $f''(x)$ / 1, $f'$ / 1.5}{$-\infty$, $-3$, $+\infty$}
+				\tkzTabLine{, -, d, +, }
+				\tkzTabVar{+/ , -D-/ / , +/ }
+			\end{tikzpicture}
+
+			$f'$ est décroissante sur $]-\infty\,;-3[$ et croissante sur $]-3\,;+\infty[$.
+			\bareme{$f'(x)$ : 1 ; $f''(x)$ : 1 ; signe de $f''$ : 0,5 ; variations de $f'$ : 0,5.}
+		\end{corrBox}
+		\item En déduire la convexité de $f$. \pts{1}
+		\begin{corrBox}
+			$f'$ est décroissante sur $]-\infty\,;-3[$ donc $f$ est \textbf{concave} sur $]-\infty\,;-3[$.
+
+			$f'$ est croissante sur $]-3\,;+\infty[$ donc $f$ est \textbf{convexe} sur $]-3\,;+\infty[$.
+
+			Remarque : il n'y a pas de point d'inflexion car $f$ n'est pas définie en $-3$.
+			\bareme{0,5 par intervalle avec justification par les variations de $f'$. Intervalles fermés en $-3$ : $-0{,}25$ une seule fois.}
+		\end{corrBox}
+	\end{enumMet}
+
+%	\newpage
+	\exerciceDS{ \ding{46} $-$ (4 points)}
+	Soient les fonctions $f$ et $g$ définies sur $\mathbb{R}$ par:
+
+	$$
+	\begin{gathered}
+		f(x)=3 x^{2}-5 x-3 \\
+		\text { et } g(x)=-2x^{2}+2x+4
+	\end{gathered}
+	$$
+
+	\begin{enumMet}
+		\item \ding{46} On a obtenu à la calculatrice les courbes représentatives de $f$ et $g$ ci-contre. Après les avoir repérées, conjecturer si $f$, puis $g$, est convexe ou concave sur $\mathbb{R}$. \pts{1}
+		\begin{center}
+			\includegraphics[scale=0.85]{Img-DS-01}
+		\end{center}
+		\begin{corrBox}
+			$f$ est une fonction polynôme de degré 2 avec $a=3>0$ : sa courbe est une parabole \guillemets{tournée vers le haut}. Il s'agit de la courbe rouge (on vérifie : $f(0)=-3$).
+
+			$g$ est une fonction polynôme de degré 2 avec $a=-2<0$ : sa courbe est une parabole \guillemets{tournée vers le bas}. Il s'agit de la courbe bleue (on vérifie : $g(0)=4$).
+
+			$f$ semble donc convexe et $g$ concave sur $\R$.
+			\bareme{identification des courbes justifiée : 0,5 ; conjectures : 0,5.}
+		\end{corrBox}
+
+		\item \begin{enumMet}
+			\item \ding{46} Calculer $f^{\prime}(x)$, puis $f^{\prime \prime}(x)$. \pts{1}
+			\begin{corrBox}
+				$f'(x)=6x-5$ et $f''(x)=6$.
+				\bareme{0,5 + 0,5.}
+			\end{corrBox}
+			\item \ding{46} Calculer $g^{\prime}(x)$, puis $g^{\prime \prime}(x)$. \pts{1}
+			\begin{corrBox}
+				$g'(x)=-4x+2$ et $g''(x)=-4$.
+				\bareme{0,5 + 0,5.}
+			\end{corrBox}
+		\end{enumMet}
+		\item \ding{46} Démontrer les conjectures émises. \pts{1}
+		\begin{corrBox}
+			$f''(x)=6>0$ pour tout $x \in \R$ donc $f$ est convexe sur $\R$.
+
+			$g''(x)=-4<0$ pour tout $x \in \R$ donc $g$ est concave sur $\R$.
+			\bareme{0,5 par fonction (signe de la dérivée seconde + conclusion).}
+		\end{corrBox}
+	\end{enumMet}
+
+	\exerciceDS{ $-$ (3 points)}
+	On considère une fonction $f$ définie sur $\mathbb{R}$.\\
+	Dans chacun des cas suivants, déterminer si la fonction $f$ est convexe ou concave sur $\mathbb{R}$.
+
+	\begin{enumMet}
+		\item $f(x)=-2x^{4}-3 x^2+5x$ \pts{1,5}
+		\begin{corrBox}
+			$f'(x)=-8x^3-6x+5$ et $f''(x)=-24x^2-6$.
+
+			Pour tout $x \in \R$, $x^2\geqslant 0$ donc $-24x^2\leqslant 0$ et $f''(x)=-24x^2-6<0$.
+
+			$f$ est donc concave sur $\R$.
+			\bareme{$f'$ : 0,5 ; $f''$ : 0,5 ; signe justifié et conclusion : 0,5.}
+		\end{corrBox}
+		\item $f(x)=2 \mathrm{e}^{-3 x}+4x^2$ \pts{1,5}
+		\begin{corrBox}
+			$f'(x)=2\times (-3)\mathrm{e}^{-3x}+8x=-6\mathrm{e}^{-3x}+8x$ et $f''(x)=-6\times (-3)\mathrm{e}^{-3x}+8=18\mathrm{e}^{-3x}+8$.
+
+			Pour tout $x \in \R$, $\mathrm{e}^{-3x}>0$ donc $f''(x)>0$.
+
+			$f$ est donc convexe sur $\R$.
+			\bareme{$f'$ : 0,5 ; $f''$ : 0,5 ; signe justifié et conclusion : 0,5.}
+		\end{corrBox}
+	\end{enumMet}
+
+\end{document}
